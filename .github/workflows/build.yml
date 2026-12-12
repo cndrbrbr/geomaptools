@@ -38,7 +38,7 @@ jobs:
             echo "versions=${BASH_REMATCH[1]}" >> "$GITHUB_OUTPUT"
             echo "mc=${BASH_REMATCH[1]}" >> "$GITHUB_OUTPUT"
           else
-            echo "versions=1.21.11 26.3" >> "$GITHUB_OUTPUT"
+            echo "versions=1.21.11 26.3 26.4" >> "$GITHUB_OUTPUT"
           fi
 
       - name: Build
@@ -48,6 +48,7 @@ jobs:
             case "$mc" in
               1.21.11) profile="" ;;
               26.3)    profile="-P mc-26.3" ;;
+              26.4)    profile="-P mc-26.4" ;;
               *) echo "Unknown Minecraft version: $mc"; exit 1 ;;
             esac
             mvn -B clean package $profile
